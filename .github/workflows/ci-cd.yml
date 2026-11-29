@@ -95,7 +95,7 @@ jobs:
           name: backend-jest-reports-and-logs
           path: reports/
 
-      - name: Ejecutar pruebas Frontend E2E con Playwright (4 workers paralelos)
+      - name: Ejecutar pruebas Frontend E2E con Playwright (10 workers paralelos)
         id: pw_run
         run: |
           mkdir -p reports/logs

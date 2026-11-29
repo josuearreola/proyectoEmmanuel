@@ -1,9 +1,6 @@
-const os = require('os');
 const { defineConfig, devices } = require('@playwright/test');
 
-const optimalWorkers = process.env.CI
-  ? 4
-  : Math.max(2, Math.min(4, Math.floor(os.cpus().length / 2) || 2));
+const optimalWorkers = 10;
 
 module.exports = defineConfig({
   testDir: './tests/e2e',

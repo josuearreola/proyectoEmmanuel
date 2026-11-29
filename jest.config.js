@@ -2,7 +2,7 @@ module.exports = {
   testEnvironment: 'node',
   testMatch: ['**/tests/backend/**/*.test.js'],
   // Workers optimizados para ejecución rápida en paralelo
-  maxWorkers: '50%',
+  maxWorkers: 10,
   verbose: true,
   reporters: [
     'default',

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistema de Gestión de Usuarios | UTEQ IDGS-16</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
   <div id="toast" class="toast hidden" data-testid="toast" role="status" aria-live="polite"></div>
 
@@ -27,28 +29,16 @@
       <form id="login-form" class="auth-form" data-testid="login-form" novalidate>
         <div class="form-group">
           <label for="login-email">Correo electrónico</label>
-          <input
-            id="login-email"
-            data-testid="login-email"
-            type="email"
-            placeholder="admin@uteq.edu.mx"
-            autocomplete="email"
-            required
-          />
+          <input id="login-email" data-testid="login-email" type="email" placeholder="admin@uteq.edu.mx"
+            autocomplete="email" required />
         </div>
         <div class="form-group">
           <label for="login-password">Contraseña</label>
-          <input
-            id="login-password"
-            data-testid="login-password"
-            type="password"
-            placeholder="••••••••"
-            autocomplete="current-password"
-            required
-          />
+          <input id="login-password" data-testid="login-password" type="password" placeholder="••••••••"
+            autocomplete="current-password" required />
         </div>
         <div id="login-error" class="form-error hidden" data-testid="login-error" role="alert"></div>
-        <button type="submit" class="btn btn-primary btn-full" data-testid="login-fallo">
+        <button type="submit" class="btn btn-primary btn-full" data-testid="login-submit">
           Entrar al Sistema
         </button>
         <p class="auth-hint">
@@ -60,43 +50,23 @@
       <form id="register-form" class="auth-form hidden" data-testid="register-form" novalidate>
         <div class="form-group">
           <label for="register-name">Nombre completo</label>
-          <input
-            id="register-name"
-            data-testid="register-name"
-            type="text"
-            placeholder="Ej. Ana Laura Torres"
-            required
-          />
+          <input id="register-name" data-testid="register-name" type="text" placeholder="Ej. Ana Laura Torres"
+            required />
         </div>
         <div class="form-group">
           <label for="register-email">Correo electrónico</label>
-          <input
-            id="register-email"
-            data-testid="register-email"
-            type="email"
-            placeholder="nombre@uteq.edu.mx"
-            required
-          />
+          <input id="register-email" data-testid="register-email" type="email" placeholder="nombre@uteq.edu.mx"
+            required />
         </div>
         <div class="form-group">
           <label for="register-password">Contraseña</label>
-          <input
-            id="register-password"
-            data-testid="register-password"
-            type="password"
-            placeholder="Mínimo 6 caracteres"
-            required
-          />
+          <input id="register-password" data-testid="register-password" type="password"
+            placeholder="Mínimo 6 caracteres" required />
         </div>
         <div class="form-group">
           <label for="register-confirm">Confirmar contraseña</label>
-          <input
-            id="register-confirm"
-            data-testid="register-confirm"
-            type="password"
-            placeholder="Repite tu contraseña"
-            required
-          />
+          <input id="register-confirm" data-testid="register-confirm" type="password" placeholder="Repite tu contraseña"
+            required />
         </div>
         <div id="register-error" class="form-error hidden" data-testid="register-error" role="alert"></div>
         <button type="submit" class="btn btn-primary btn-full" data-testid="register-submit">
@@ -174,12 +144,8 @@
       <!-- BARRA DE ACCIONES CRUD -->
       <div class="toolbar">
         <div class="search-box">
-          <input
-            id="search-users-input"
-            data-testid="search-users-input"
-            type="search"
-            placeholder="Buscar usuario por nombre, correo o rol..."
-          />
+          <input id="search-users-input" data-testid="search-users-input" type="search"
+            placeholder="Buscar usuario por nombre, correo o rol..." />
         </div>
         <button id="btn-new-user" class="btn btn-primary" data-testid="btn-new-user" type="button">
           + Nuevo Usuario
@@ -223,16 +189,13 @@
         </div>
         <div class="form-group">
           <label for="user-email">Correo electrónico</label>
-          <input id="user-email" data-testid="user-email-input" type="email" required placeholder="usuario@uteq.edu.mx" />
+          <input id="user-email" data-testid="user-email-input" type="email" required
+            placeholder="usuario@uteq.edu.mx" />
         </div>
         <div class="form-group">
           <label for="user-password" id="user-password-label">Contraseña</label>
-          <input
-            id="user-password"
-            data-testid="user-password-input"
-            type="password"
-            placeholder="Mínimo 6 caracteres"
-          />
+          <input id="user-password" data-testid="user-password-input" type="password"
+            placeholder="Mínimo 6 caracteres" />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -267,12 +230,15 @@
       </div>
       <p id="delete-message" class="modal-body-text">¿Deseas eliminar este usuario?</p>
       <div class="modal-actions">
-        <button id="delete-cancel" class="btn btn-outline" data-testid="delete-cancel-btn" type="button">Cancelar</button>
-        <button id="delete-confirm" class="btn btn-danger" data-testid="delete-confirm-btn" type="button">Eliminar</button>
+        <button id="delete-cancel" class="btn btn-outline" data-testid="delete-cancel-btn"
+          type="button">Cancelar</button>
+        <button id="delete-confirm" class="btn btn-danger" data-testid="delete-confirm-btn"
+          type="button">Eliminar</button>
       </div>
     </div>
   </div>
 
   <script src="/app.js"></script>
 </body>
+
 </html>

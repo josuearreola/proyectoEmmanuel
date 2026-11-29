@@ -920,8 +920,8 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     <p>
       Para garantizar rapidez y confiabilidad en cada ejecución del pipeline CI/CD, ambas suites fueron diseñadas en
       JavaScript con aislamiento completo de datos y optimización de paralelismo. En Jest se configuró
-      <code>maxWorkers: "50%"</code> con bases de datos SQLite en memoria independientes por archivo de prueba, mientras
-      que en Playwright se habilitó <code>fullyParallel: true</code> con 4 workers simultáneos y generación de
+      <code>maxWorkers: 10</code> con bases de datos SQLite en memoria independientes por archivo de prueba, mientras
+      que en Playwright se habilitó <code>fullyParallel: true</code> con 10 workers simultáneos y generación de
       identificadores únicos por worker, reduciendo el tiempo total de ejecución sin colisiones entre pruebas.
     </p>
 
@@ -1047,7 +1047,7 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     </p>
     <ol>
       <li><strong>Job <code>backend-tests</code>:</strong> Instala dependencias, ejecuta Jest con reportes HTML/JSON, guarda los logs y reportes como artefactos de GitHub Actions y envía el resumen de ejecución al stream <code>cicd_pipeline</code> de OpenObserve.</li>
-      <li><strong>Job <code>frontend-e2e-tests</code>:</strong> Instala Chromium para Playwright, ejecuta en paralelo (4 workers) la suite E2E completa, genera el reporte HTML de Playwright y el presente reporte formal en PDF, sube todos los artefactos y registra el resultado en OpenObserve.</li>
+      <li><strong>Job <code>frontend-e2e-tests</code>:</strong> Instala Chromium para Playwright, ejecuta en paralelo (10 workers) la suite E2E completa, genera el reporte HTML de Playwright y el presente reporte formal en PDF, sube todos los artefactos y registra el resultado en OpenObserve.</li>
       <li><strong>Job <code>notify-failure</code> (<code>if: failure()</code>):</strong> Si cualquiera de los jobs de prueba falla, transmite un incidente con <code>deploy_blocked: true</code> hacia OpenObserve, impidiendo que se abra ninguna sesión SSH hacia AWS EC2.</li>
       <li><strong>Job <code>deploy-ec2</code> (<code>needs: [backend-tests, frontend-e2e-tests]</code>):</strong> Se ejecuta exclusivamente cuando ambas suites aprueban. Se conecta por SSH a la instancia EC2 usando secretos cifrados de GitHub (<code>EC2_HOST</code>, <code>EC2_USER</code>, <code>EC2_SSH_KEY</code>), actualiza el código fuente, reconstruye y levanta los tres contenedores con <code>docker compose up -d --build</code>, valida el endpoint <code>/api/health</code>, aprovisiona tableros/alertas en OpenObserve y notifica el despliegue exitoso.</li>
     </ol>
