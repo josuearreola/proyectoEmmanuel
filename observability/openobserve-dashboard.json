@@ -1,201 +1,340 @@
 {
   "version": 2,
-  "dashboardId": "uteq-parcial2-observabilidad",
   "title": "UTEQ Parcial 2 — Infraestructura EC2, Endpoints y CI/CD",
   "description": "Monitoreo en tiempo real de CPU, RAM, Ancho de Banda, Temperatura (°C), Latencia de Endpoints (T.R., StatusCode, API, Timestamp CDMX) y Pipeline CI/CD.",
-  "tabs": [
+  "role": "",
+  "panels": [
     {
-      "tabId": "default",
-      "name": "Monitoreo Integral EC2 & App",
-      "panels": [
+      "id": "panel-cpu",
+      "type": "line",
+      "title": "Uso de CPU del Servidor EC2 (%)",
+      "description": "Consumo porcentual de CPU recolectado desde /proc/stat",
+      "config": {
+        "show_legends": true,
+        "legends_position": "bottom",
+        "unit": "percent"
+      },
+      "queryType": "sql",
+      "queries": [
         {
-          "id": "panel-cpu",
-          "type": "line",
-          "title": "Uso de CPU del Servidor EC2 (%)",
-          "description": "Consumo porcentual de CPU recolectado desde /proc/stat",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "percent"
+          "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(cpu_percent) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
+          "customQuery": true,
+          "fields": {
+            "stream": "host_metrics",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "Tiempo",
+                "alias": "x_axis_1",
+                "column": "_timestamp",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "CPU (%)",
+                "alias": "y_axis_1",
+                "column": "cpu_percent",
+                "aggregationFunction": "avg",
+                "color": "#3b82f6"
+              }
+            ],
+            "z": [],
+            "filter": []
           },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(cpu_percent) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
-              "customQuery": true,
-              "fields": {
-                "stream": "host_metrics",
-                "stream_type": "logs",
-                "x": [{ "label": "Tiempo", "alias": "x_axis_1", "column": "_timestamp" }],
-                "y": [{ "label": "CPU (%)", "alias": "y_axis_1", "column": "cpu_percent", "aggregationFunction": "avg" }],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 0, "y": 0, "w": 6, "h": 6, "i": 1 }
-        },
-        {
-          "id": "panel-ram",
-          "type": "area",
-          "title": "Uso de Memoria RAM del Servidor EC2 (%)",
-          "description": "Porcentaje de memoria RAM utilizada en la instancia EC2",
           "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "percent"
-          },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(ram_percent) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
-              "customQuery": true,
-              "fields": {
-                "stream": "host_metrics",
-                "stream_type": "logs",
-                "x": [{ "label": "Tiempo", "alias": "x_axis_1", "column": "_timestamp" }],
-                "y": [{ "label": "RAM (%)", "alias": "y_axis_1", "column": "ram_percent", "aggregationFunction": "avg" }],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 6, "y": 0, "w": 6, "h": 6, "i": 2 }
-        },
-        {
-          "id": "panel-bandwidth",
-          "type": "line",
-          "title": "Ancho de Banda de Red EC2 (KB/s — RX, TX y Total)",
-          "description": "Tráfico de entrada y salida de red en KB/s",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom",
-            "unit": "kilobytes"
-          },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(bandwidth_total_kbps) AS y_axis_1, avg(bandwidth_rx_kbps) AS y_axis_2, avg(bandwidth_tx_kbps) AS y_axis_3 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
-              "customQuery": true,
-              "fields": {
-                "stream": "host_metrics",
-                "stream_type": "logs",
-                "x": [{ "label": "Tiempo", "alias": "x_axis_1", "column": "_timestamp" }],
-                "y": [
-                  { "label": "Total (KB/s)", "alias": "y_axis_1", "column": "bandwidth_total_kbps", "aggregationFunction": "avg" },
-                  { "label": "RX (KB/s)", "alias": "y_axis_2", "column": "bandwidth_rx_kbps", "aggregationFunction": "avg" },
-                  { "label": "TX (KB/s)", "alias": "y_axis_3", "column": "bandwidth_tx_kbps", "aggregationFunction": "avg" }
-                ],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 0, "y": 6, "w": 6, "h": 6, "i": 3 }
-        },
-        {
-          "id": "panel-temp",
-          "type": "line",
-          "title": "Temperatura del Servidor EC2 (°C)",
-          "description": "Temperatura operativa en grados Celsius",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom"
-          },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(temperature_c) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
-              "customQuery": true,
-              "fields": {
-                "stream": "host_metrics",
-                "stream_type": "logs",
-                "x": [{ "label": "Tiempo", "alias": "x_axis_1", "column": "_timestamp" }],
-                "y": [{ "label": "Temp (°C)", "alias": "y_axis_1", "column": "temperature_c", "aggregationFunction": "avg" }],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 6, "y": 6, "w": 6, "h": 6, "i": 4 }
-        },
-        {
-          "id": "panel-endpoint-tr",
-          "type": "bar",
-          "title": "Tiempo de Respuesta Promedio (T.R. ms) por Endpoint API",
-          "description": "Latencia promedio de cada endpoint expuesto",
-          "config": {
-            "show_legends": true,
-            "legends_position": "bottom"
-          },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT api AS x_axis_1, avg(tr_ms) AS y_axis_1 FROM \"app_endpoints\" GROUP BY api ORDER BY y_axis_1 DESC LIMIT 15",
-              "customQuery": true,
-              "fields": {
-                "stream": "app_endpoints",
-                "stream_type": "logs",
-                "x": [{ "label": "API", "alias": "x_axis_1", "column": "api" }],
-                "y": [{ "label": "T.R. Promedio (ms)", "alias": "y_axis_1", "column": "tr_ms", "aggregationFunction": "avg" }],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 0, "y": 12, "w": 6, "h": 6, "i": 5 }
-        },
-        {
-          "id": "panel-status-codes",
-          "type": "pie",
-          "title": "Distribución de StatusCode HTTP",
-          "description": "Volumen de respuestas por código HTTP (200, 201, 400, 401, 404, 500)",
-          "config": {
-            "show_legends": true,
-            "legends_position": "right"
-          },
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT status_code AS x_axis_1, count(*) AS y_axis_1 FROM \"app_endpoints\" GROUP BY status_code",
-              "customQuery": true,
-              "fields": {
-                "stream": "app_endpoints",
-                "stream_type": "logs",
-                "x": [{ "label": "StatusCode", "alias": "x_axis_1", "column": "status_code" }],
-                "y": [{ "label": "Peticiones", "alias": "y_axis_1", "column": "status_code", "aggregationFunction": "count" }],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 6, "y": 12, "w": 6, "h": 6, "i": 6 }
-        },
-        {
-          "id": "panel-cicd-table",
-          "type": "table",
-          "title": "Historial de Ejecuciones CI/CD (GitHub Actions -> EC2)",
-          "description": "Trazabilidad de pruebas, fallos bloqueados y despliegues exitosos",
-          "config": {},
-          "queryType": "sql",
-          "queries": [
-            {
-              "query": "SELECT timestamp_cdmx, event_type, status, branch, actor, commit_sha, deploy_blocked FROM \"cicd_pipeline\" ORDER BY _timestamp DESC LIMIT 20",
-              "customQuery": true,
-              "fields": {
-                "stream": "cicd_pipeline",
-                "stream_type": "logs",
-                "x": [
-                  { "label": "Timestamp CDMX", "alias": "timestamp_cdmx", "column": "timestamp_cdmx" },
-                  { "label": "Evento", "alias": "event_type", "column": "event_type" },
-                  { "label": "Estado", "alias": "status", "column": "status" },
-                  { "label": "Rama", "alias": "branch", "column": "branch" },
-                  { "label": "Actor", "alias": "actor", "column": "actor" },
-                  { "label": "Commit", "alias": "commit_sha", "column": "commit_sha" },
-                  { "label": "SSH Bloqueado", "alias": "deploy_blocked", "column": "deploy_blocked" }
-                ],
-                "y": [],
-                "z": []
-              }
-            }
-          ],
-          "layout": { "x": 0, "y": 18, "w": 12, "h": 6, "i": 7 }
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
         }
-      ]
+      ],
+      "layout": { "x": 0, "y": 0, "w": 6, "h": 6, "i": 1 }
+    },
+    {
+      "id": "panel-ram",
+      "type": "area",
+      "title": "Uso de Memoria RAM del Servidor EC2 (%)",
+      "description": "Porcentaje de memoria RAM utilizada en la instancia EC2",
+      "config": {
+        "show_legends": true,
+        "legends_position": "bottom",
+        "unit": "percent"
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(ram_percent) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
+          "customQuery": true,
+          "fields": {
+            "stream": "host_metrics",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "Tiempo",
+                "alias": "x_axis_1",
+                "column": "_timestamp",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "RAM (%)",
+                "alias": "y_axis_1",
+                "column": "ram_percent",
+                "aggregationFunction": "avg",
+                "color": "#10b981"
+              }
+            ],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 6, "y": 0, "w": 6, "h": 6, "i": 2 }
+    },
+    {
+      "id": "panel-bandwidth",
+      "type": "line",
+      "title": "Ancho de Banda de Red EC2 (KB/s — RX, TX y Total)",
+      "description": "Tráfico de entrada y salida de red en KB/s",
+      "config": {
+        "show_legends": true,
+        "legends_position": "bottom",
+        "unit": "kilobytes"
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(bandwidth_total_kbps) AS y_axis_1, avg(bandwidth_rx_kbps) AS y_axis_2, avg(bandwidth_tx_kbps) AS y_axis_3 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
+          "customQuery": true,
+          "fields": {
+            "stream": "host_metrics",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "Tiempo",
+                "alias": "x_axis_1",
+                "column": "_timestamp",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "Total (KB/s)",
+                "alias": "y_axis_1",
+                "column": "bandwidth_total_kbps",
+                "aggregationFunction": "avg",
+                "color": "#8b5cf6"
+              },
+              {
+                "label": "RX (KB/s)",
+                "alias": "y_axis_2",
+                "column": "bandwidth_rx_kbps",
+                "aggregationFunction": "avg",
+                "color": "#06b6d4"
+              },
+              {
+                "label": "TX (KB/s)",
+                "alias": "y_axis_3",
+                "column": "bandwidth_tx_kbps",
+                "aggregationFunction": "avg",
+                "color": "#f59e0b"
+              }
+            ],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 0, "y": 6, "w": 6, "h": 6, "i": 3 }
+    },
+    {
+      "id": "panel-temp",
+      "type": "line",
+      "title": "Temperatura del Servidor EC2 (°C)",
+      "description": "Temperatura operativa en grados Celsius",
+      "config": {
+        "show_legends": true,
+        "legends_position": "bottom"
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT histogram(_timestamp, '30 seconds') AS x_axis_1, avg(temperature_c) AS y_axis_1 FROM \"host_metrics\" GROUP BY x_axis_1 ORDER BY x_axis_1 ASC",
+          "customQuery": true,
+          "fields": {
+            "stream": "host_metrics",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "Tiempo",
+                "alias": "x_axis_1",
+                "column": "_timestamp",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "Temp (°C)",
+                "alias": "y_axis_1",
+                "column": "temperature_c",
+                "aggregationFunction": "avg",
+                "color": "#ef4444"
+              }
+            ],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 6, "y": 6, "w": 6, "h": 6, "i": 4 }
+    },
+    {
+      "id": "panel-endpoint-tr",
+      "type": "bar",
+      "title": "Tiempo de Respuesta Promedio (T.R. ms) por Endpoint API",
+      "description": "Latencia promedio de cada endpoint expuesto",
+      "config": {
+        "show_legends": true,
+        "legends_position": "bottom"
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT api AS x_axis_1, avg(tr_ms) AS y_axis_1 FROM \"app_endpoints\" GROUP BY api ORDER BY y_axis_1 DESC LIMIT 15",
+          "customQuery": true,
+          "fields": {
+            "stream": "app_endpoints",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "API",
+                "alias": "x_axis_1",
+                "column": "api",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "T.R. Promedio (ms)",
+                "alias": "y_axis_1",
+                "column": "tr_ms",
+                "aggregationFunction": "avg",
+                "color": "#2563eb"
+              }
+            ],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 0, "y": 12, "w": 6, "h": 6, "i": 5 }
+    },
+    {
+      "id": "panel-status-codes",
+      "type": "pie",
+      "title": "Distribución de StatusCode HTTP",
+      "description": "Volumen de respuestas por código HTTP (200, 201, 400, 401, 404, 500)",
+      "config": {
+        "show_legends": true,
+        "legends_position": "right"
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT status_code AS x_axis_1, count(*) AS y_axis_1 FROM \"app_endpoints\" GROUP BY status_code",
+          "customQuery": true,
+          "fields": {
+            "stream": "app_endpoints",
+            "stream_type": "logs",
+            "x": [
+              {
+                "label": "StatusCode",
+                "alias": "x_axis_1",
+                "column": "status_code",
+                "color": null
+              }
+            ],
+            "y": [
+              {
+                "label": "Peticiones",
+                "alias": "y_axis_1",
+                "column": "status_code",
+                "aggregationFunction": "count",
+                "color": null
+              }
+            ],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 6, "y": 12, "w": 6, "h": 6, "i": 6 }
+    },
+    {
+      "id": "panel-cicd-table",
+      "type": "table",
+      "title": "Historial de Ejecuciones CI/CD (GitHub Actions -> EC2)",
+      "description": "Trazabilidad de pruebas, fallos bloqueados y despliegues exitosos",
+      "config": {
+        "show_legends": false,
+        "legends_position": null
+      },
+      "queryType": "sql",
+      "queries": [
+        {
+          "query": "SELECT timestamp_cdmx, event_type, status, branch, actor, commit_sha, deploy_blocked FROM \"cicd_pipeline\" ORDER BY _timestamp DESC LIMIT 20",
+          "customQuery": true,
+          "fields": {
+            "stream": "cicd_pipeline",
+            "stream_type": "logs",
+            "x": [
+              { "label": "Timestamp CDMX", "alias": "timestamp_cdmx", "column": "timestamp_cdmx", "color": null },
+              { "label": "Evento", "alias": "event_type", "column": "event_type", "color": null },
+              { "label": "Estado", "alias": "status", "column": "status", "color": null },
+              { "label": "Rama", "alias": "branch", "column": "branch", "color": null },
+              { "label": "Actor", "alias": "actor", "column": "actor", "color": null },
+              { "label": "Commit", "alias": "commit_sha", "column": "commit_sha", "color": null },
+              { "label": "SSH Bloqueado", "alias": "deploy_blocked", "column": "deploy_blocked", "color": null }
+            ],
+            "y": [],
+            "z": [],
+            "filter": []
+          },
+          "config": {
+            "promql_legend": "",
+            "layer_type": "scatter",
+            "weight_fixed": 1
+          }
+        }
+      ],
+      "layout": { "x": 0, "y": 18, "w": 12, "h": 6, "i": 7 }
     }
   ]
 }
