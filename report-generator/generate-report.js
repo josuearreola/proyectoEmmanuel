@@ -384,6 +384,7 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     { id: 'sec-8', num: '8.', title: 'Enlaces del Proyecto y Credenciales de Acceso' },
     { id: 'sec-9', num: '9.', title: 'Evidencias Adicionales y Verificación Operativa' },
     { id: 'sec-10', num: '10.', title: 'Conclusiones' },
+    { id: 'sec-11', num: '11.', title: 'Referencias' },
   ];
 
   const figBySec = (secId) => figures.filter((f) => f.sectionId === secId);
@@ -740,6 +741,12 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
 
   .page-break {
     page-break-before: always;
+  }
+
+  ol.references li {
+    margin-bottom: 9px;
+    text-align: justify;
+    word-break: break-word;
   }
 </style>
 </head>
@@ -1154,18 +1161,63 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
 
     <h1 id="sec-10" class="sec-heading toc-target page-break">10. Conclusiones</h1>
     <p>
-      La implementación de esta arquitectura demostró de forma práctica cómo la integración de pruebas automatizadas
-      multicapa (Jest en Backend y Playwright en Frontend), orquestación CI/CD con GitHub Actions y observabilidad
-      basada en OpenTelemetry y OpenObserve eleva significativamente la confiabilidad del ciclo de vida del software.
-      El aislamiento mediante tres contenedores Docker detrás de NGINX como proxy inverso simplifica el despliegue en
-      AWS EC2 y refuerza la seguridad al evitar la exposición directa del servidor de aplicaciones.
+      La implementación de este proyecto permitió comprobar de forma práctica que la calidad de un sistema de software
+      no depende únicamente de escribir código funcional, sino de construir un proceso completo que lo valide, lo
+      entregue y lo vigile de manera continua. La integración de pruebas automatizadas multicapa (Jest en el Backend y
+      Playwright en el Frontend), la orquestación CI/CD con GitHub Actions y la observabilidad basada en OpenTelemetry
+      y OpenObserve elevó de forma significativa la confiabilidad del ciclo de vida de la aplicación de gestión de
+      usuarios (Login, Register y CRUD).
     </p>
     <p>
-      Asimismo, la centralización de trazas distribuidas, tiempos de respuesta por endpoint con horario oficial de la
-      Ciudad de México, logs del pipeline CI/CD y métricas de infraestructura del servidor (CPU, RAM, ancho de banda y
-      temperatura en grados Celsius) proporciona visibilidad integral en tiempo real, permitiendo detectar anomalías,
-      bloquear entregas defectuosas antes de llegar a producción y sustentar decisiones operativas basadas en datos.
+      En cuanto a las pruebas automatizadas, la suite desarrollada en JavaScript cubrió tanto la lógica de la API REST
+      como los flujos reales de usuario en el navegador. Cada prueba cuenta con una descripción clara y registra el
+      tiempo de respuesta (T.R.), el código de estado (StatusCode), el método y ruta (API) y la marca de tiempo en
+      horario de la Ciudad de México. El uso de workers paralelos redujo notablemente el tiempo de retroalimentación
+      del pipeline, lo cual es esencial para que los desarrolladores reciban resultados en minutos y no en horas.
     </p>
+    <p>
+      Respecto al pipeline de integración y despliegue continuo, se demostró el valor del despliegue condicionado: el
+      acceso por SSH hacia AWS EC2 únicamente se habilita cuando el 100% de las pruebas aprueba. Durante la validación
+      se provocó un fallo intencional en un componente visual, y GitHub Actions detectó el error en Playwright,
+      registró el incidente en OpenObserve y bloqueó el despliegue, evitando que código defectuoso llegara al servidor.
+      Posteriormente, un commit válido desplegó automáticamente los contenedores y registró el evento de despliegue.
+    </p>
+    <p>
+      La arquitectura de tres contenedores Docker (Frontend con NGINX como proxy inverso, Backend en Node.js y
+      OpenObserve) simplificó la portabilidad y la reproducibilidad del entorno. Además, el proxy inverso mejora la
+      seguridad al evitar exponer directamente el servidor de aplicaciones a Internet, y el uso de Docker Compose
+      permite actualizar todo el sistema con un solo comando, reduciendo errores humanos durante los despliegues.
+    </p>
+    <p>
+      En materia de observabilidad, la centralización de trazas distribuidas, métricas, logs de aplicación, eventos del
+      pipeline y métricas de infraestructura (CPU, memoria RAM, ancho de banda y temperatura en grados Celsius) en una
+      sola plataforma proporcionó visibilidad integral en tiempo real. Los tableros y las alertas operativas permiten
+      detectar anomalías de forma proactiva y correlacionar un incremento de latencia con el consumo de recursos del
+      servidor o con un despliegue reciente, facilitando el diagnóstico de incidentes.
+    </p>
+    <p>
+      Finalmente, el proyecto dejó aprendizajes relevantes sobre la cultura DevOps: automatizar lo repetitivo, medir
+      lo que se opera y documentar con evidencia verificable. Como mejoras futuras se proponen incorporar certificados
+      HTTPS, restringir el acceso a OpenObserve mediante reglas de red más estrictas, gestionar las credenciales con un
+      servicio de secretos y ampliar la cobertura de pruebas hacia escenarios de carga y seguridad. En conjunto, el
+      trabajo cumple el objetivo planteado y constituye una base sólida para proyectos de entrega continua en entornos
+      reales.
+    </p>
+
+    <h1 id="sec-11" class="sec-heading toc-target page-break">11. Referencias</h1>
+    <ol class="references">
+      <li>GitHub, Inc. (2026). <em>GitHub Actions Documentation: Workflow syntax for GitHub Actions</em>. https://docs.github.com/en/actions</li>
+      <li>Jest Contributors. (2026). <em>Jest Documentation: Delightful JavaScript Testing</em>. https://jestjs.io/docs/getting-started</li>
+      <li>Microsoft Corporation. (2026). <em>Playwright Documentation: Fast and reliable end-to-end testing</em>. https://playwright.dev/docs/intro</li>
+      <li>OpenObserve Inc. (2026). <em>OpenObserve Documentation: Logs, Metrics and Traces</em>. https://openobserve.ai/docs/</li>
+      <li>Cloud Native Computing Foundation. (2026). <em>OpenTelemetry Documentation: JavaScript Instrumentation</em>. https://opentelemetry.io/docs/languages/js/</li>
+      <li>Amazon Web Services, Inc. (2026). <em>Amazon EC2 User Guide for Linux Instances</em>. https://docs.aws.amazon.com/ec2/</li>
+      <li>Docker, Inc. (2026). <em>Docker Compose Overview and Reference</em>. https://docs.docker.com/compose/</li>
+      <li>F5, Inc. (2026). <em>NGINX Reverse Proxy Documentation</em>. https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/</li>
+      <li>OpenJS Foundation. (2026). <em>Express.js: Fast, unopinionated, minimalist web framework for Node.js</em>. https://expressjs.com/</li>
+      <li>Jones, M., Bradley, J. y Sakimura, N. (2015). <em>JSON Web Token (JWT), RFC 7519</em>. Internet Engineering Task Force. https://datatracker.ietf.org/doc/html/rfc7519</li>
+      <li>Kim, G., Humble, J., Debois, P. y Willis, J. (2016). <em>The DevOps Handbook</em>. IT Revolution Press.</li>
+    </ol>
   </main>
 
 </body>
