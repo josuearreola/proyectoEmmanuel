@@ -250,6 +250,29 @@ async function captureHtmlReportsAsImages(browser) {
   return captured;
 }
 
+const EVIDENCE_TITLES = {
+  '01-instancia-aws-ec2-en-ejecucion.png':
+    'Instancia AWS EC2 proyectoEmmanuel (t3.small, IP 3.15.200.39) en ejecución',
+  '02-contenedores-docker-ec2-activos.png':
+    'Despliegue de los 3 contenedores Docker en EC2 (uteq-openobserve, uteq-backend, uteq-frontend)',
+  '03-github-actions-pipeline-exitoso-deploy-ec2.png':
+    'Pipeline CI/CD en GitHub Actions aprobado con Auto-Deploy exitoso en AWS EC2',
+  '04-github-actions-fallo-playwright-bloqueo-ssh-ec2.png':
+    'Detección de fallo intencional en Playwright y bloqueo automático del deploy SSH a EC2',
+  '05-github-actions-detalle-logs-fallo-openobserve.png':
+    'Detalle de logs del job Playwright fallido reportando incidente a OpenObserve',
+  '06-openobserve-logs-cicd-pipeline-github-actions.png':
+    'Registros del stream cicd_pipeline en OpenObserve con ejecuciones de GitHub Actions',
+  '07-openobserve-logs-app-endpoints-cdmx.png':
+    'Stream app_endpoints en OpenObserve con T.R., StatusCode, API y Timestamp CDMX',
+  '08-openobserve-trazas-distribuidas-otlp.png':
+    'Trazas distribuidas OpenTelemetry (OTLP) con spans detallados en OpenObserve',
+  '09-openobserve-dashboard-ec2-cpu-ram-ancho-banda-temp.png':
+    'Dashboard integral en OpenObserve: CPU, RAM, Ancho de Banda, Temperatura °C, Endpoints y CI/CD',
+  '10-openobserve-alertas-operativas-activas.png':
+    'Alertas operativas configuradas y activas en OpenObserve (CPU, RAM, Temp, HTTP 5xx y CI/CD)',
+};
+
 function collectExtraEvidences() {
   if (!fs.existsSync(EVIDENCIAS_DIR)) return [];
   const files = fs
@@ -257,14 +280,17 @@ function collectExtraEvidences() {
     .filter((f) => /\.(png|jpe?g|webp)$/i.test(f))
     .sort();
   return files.map((file) => {
-    const cleanTitle = file
-      .replace(/\.[^.]+$/, '')
-      .replace(/[-_]+/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+    const cleanTitle =
+      EVIDENCE_TITLES[file] ||
+      file
+        .replace(/^\d+[-_]+/, '')
+        .replace(/\.[^.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       filename: file,
       path: path.join(EVIDENCIAS_DIR, file),
-      title: `Evidencia de despliegue y observabilidad: ${cleanTitle}`,
+      title: cleanTitle,
     };
   });
 }
@@ -532,6 +558,12 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     font-weight: 400;
   }
 
+  .fig-index .toc-item {
+    font-size: 9pt;
+    margin-bottom: 5.5px;
+    line-height: 1.32;
+  }
+
   .toc-dots {
     flex: 1;
     border-bottom: 1px dotted #94a3b8;
@@ -764,7 +796,7 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
   </section>
 
   <!-- ================= PÁGINA 3: ÍNDICE DE FIGURAS E IMÁGENES ================= -->
-  <section class="index-page">
+  <section class="index-page fig-index">
     <h1 class="index-title">Índice de Figuras e Imágenes</h1>
     <ul class="toc-list">
       ${figures

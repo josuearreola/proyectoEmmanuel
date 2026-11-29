@@ -1,6 +1,6 @@
 module.exports = {
   testEnvironment: 'node',
-  testMatch: ['**/tests/backend/**/*.test.js'],
+  testMatch: ['<rootDir>/tests/backend/**/*.test.js'],
   // Workers optimizados para ejecución rápida en paralelo
   maxWorkers: 10,
   verbose: true,
