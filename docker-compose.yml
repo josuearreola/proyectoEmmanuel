@@ -1,0 +1,81 @@
+services:
+  # ============================================================
+  # Contenedor 1: OpenObserve (Logs, Métricas, Trazas y Dashboards)
+  # ============================================================
+  openobserve:
+    image: public.ecr.aws/zinclabs/openobserve:latest
+    container_name: uteq-openobserve
+    restart: unless-stopped
+    ports:
+      - "5080:5080"
+    environment:
+      - ZO_ROOT_USER_EMAIL=${OPENOBSERVE_USER:-admin@uteq.edu.mx}
+      - ZO_ROOT_USER_PASSWORD=${OPENOBSERVE_PASSWORD:-Complexpass#123}
+      - ZO_DATA_DIR=/data
+      - TZ=America/Mexico_City
+    volumes:
+      - openobserve_data:/data
+    networks:
+      - uteq_net
+
+  # ============================================================
+  # Contenedor 2: Backend Node.js + Express + SQLite + OTel + Host Metrics
+  # Nota: NO se expone en 0.0.0.0; solo es accesible internamente vía Proxy Inverso NGINX.
+  # ============================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: uteq-backend
+    restart: unless-stopped
+    expose:
+      - "4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - TZ=America/Mexico_City
+      - JWT_SECRET=${JWT_SECRET:-uteq_parcial2_super_secret_jwt_key_2026}
+      - DB_PATH=/app/data/database.sqlite
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@uteq.edu.mx}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin123!}
+      - DEMO_EMAIL=${DEMO_EMAIL:-usuario@uteq.edu.mx}
+      - DEMO_PASSWORD=${DEMO_PASSWORD:-User123!}
+      - OPENOBSERVE_URL=http://openobserve:5080
+      - OPENOBSERVE_ORG=${OPENOBSERVE_ORG:-default}
+      - OPENOBSERVE_USER=${OPENOBSERVE_USER:-admin@uteq.edu.mx}
+      - OPENOBSERVE_PASSWORD=${OPENOBSERVE_PASSWORD:-Complexpass#123}
+      - OTEL_SERVICE_NAME=${OTEL_SERVICE_NAME:-uteq-users-backend}
+      - OTEL_ENABLED=true
+      - HOST_METRICS_INTERVAL_MS=${HOST_METRICS_INTERVAL_MS:-10000}
+    volumes:
+      - backend_data:/app/data
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    depends_on:
+      - openobserve
+    networks:
+      - uteq_net
+
+  # ============================================================
+  # Contenedor 3: Frontend Web + NGINX Proxy Inverso (:80)
+  # ============================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: uteq-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - uteq_net
+
+volumes:
+  backend_data:
+  openobserve_data:
+
+networks:
+  uteq_net:
+    driver: bridge

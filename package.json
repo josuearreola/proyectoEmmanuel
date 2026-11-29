@@ -1,0 +1,24 @@
+{
+  "name": "proyecto-parcial2-cicd-observabilidad",
+  "version": "1.0.0",
+  "description": "Sistema Login, Register y CRUD Users con CI/CD (GitHub Actions -> AWS EC2), Pruebas Automatizadas (Jest + Playwright) y Observabilidad (OpenTelemetry + OpenObserve)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install",
+    "dev:backend": "npm --prefix backend start",
+    "test:backend": "jest --config jest.config.js",
+    "test:e2e": "playwright test",
+    "report:generate": "node report-generator/generate-report.js",
+    "report:pdf": "node report-generator/generate-report.js",
+    "test:all": "npm run test:backend && npm run test:e2e && npm run report:generate",
+    "notify:openobserve": "node scripts/notify-openobserve.js",
+    "setup:openobserve": "node observability/setup-openobserve.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "jest": "^29.7.0",
+    "jest-html-reporters": "^3.1.7",
+    "pdf-lib": "^1.17.1",
+    "supertest": "^7.0.0"
+  }
+}

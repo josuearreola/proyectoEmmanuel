@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestión de Usuarios | UTEQ IDGS-16</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden" data-testid="toast" role="status" aria-live="polite"></div>
+
+  <!-- VISTA DE AUTENTICACIÓN (LOGIN / REGISTER) -->
+  <main id="auth-view" class="auth-wrapper" data-testid="auth-view">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-badge">UTEQ · IDGS-16</div>
+        <h1>Gestión de Usuarios</h1>
+        <p class="subtitle">Plataforma CI/CD, Pruebas Automatizadas y Observabilidad</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-login" class="tab-btn active" data-testid="tab-login" type="button">Iniciar Sesión</button>
+        <button id="tab-register" class="tab-btn" data-testid="tab-register" type="button">Registrarse</button>
+      </div>
+
+      <!-- FORMULARIO LOGIN -->
+      <form id="login-form" class="auth-form" data-testid="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input
+            id="login-email"
+            data-testid="login-email"
+            type="email"
+            placeholder="admin@uteq.edu.mx"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input
+            id="login-password"
+            data-testid="login-password"
+            type="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <div id="login-error" class="form-error hidden" data-testid="login-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-full" data-testid="login-submit">
+          Entrar al Sistema
+        </button>
+        <p class="auth-hint">
+          Acceso demo: <code>admin@uteq.edu.mx</code> / <code>Admin123!</code>
+        </p>
+      </form>
+
+      <!-- FORMULARIO REGISTRO -->
+      <form id="register-form" class="auth-form hidden" data-testid="register-form" novalidate>
+        <div class="form-group">
+          <label for="register-name">Nombre completo</label>
+          <input
+            id="register-name"
+            data-testid="register-name"
+            type="text"
+            placeholder="Ej. Ana Laura Torres"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Correo electrónico</label>
+          <input
+            id="register-email"
+            data-testid="register-email"
+            type="email"
+            placeholder="nombre@uteq.edu.mx"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Contraseña</label>
+          <input
+            id="register-password"
+            data-testid="register-password"
+            type="password"
+            placeholder="Mínimo 6 caracteres"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="register-confirm">Confirmar contraseña</label>
+          <input
+            id="register-confirm"
+            data-testid="register-confirm"
+            type="password"
+            placeholder="Repite tu contraseña"
+            required
+          />
+        </div>
+        <div id="register-error" class="form-error hidden" data-testid="register-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-full" data-testid="register-submit">
+          Crear Cuenta
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VISTA DEL DASHBOARD (CRUD USERS + TELEMETRÍA EN VIVO) -->
+  <div id="dashboard-view" class="dashboard-wrapper hidden" data-testid="dashboard-view">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-pill">UTEQ · IDGS-16</span>
+        <h2>Panel de Administración de Usuarios</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip" data-testid="current-user-info">
+          <span id="current-user-name" class="user-name"></span>
+          <span id="current-user-role" class="role-badge"></span>
+        </div>
+        <button id="btn-logout" class="btn btn-outline" data-testid="btn-logout" type="button">
+          Cerrar Sesión
+        </button>
+      </div>
+    </header>
+
+    <section class="dashboard-content">
+      <!-- TARJETAS DE RESUMEN -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total de Usuarios</span>
+          <strong id="stat-total" class="stat-value" data-testid="stat-total">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Administradores</span>
+          <strong id="stat-admins" class="stat-value" data-testid="stat-admins">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Usuarios Activos</span>
+          <strong id="stat-active" class="stat-value" data-testid="stat-active">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Zona Horaria API</span>
+          <strong class="stat-value stat-tz">CDMX (CST)</strong>
+        </div>
+      </div>
+
+      <!-- MONITOR DE TELEMETRÍA DE INFRAESTRUCTURA EC2 (ENLACE A OPENOBSERVE) -->
+      <div class="telemetry-strip" data-testid="telemetry-strip">
+        <div class="telemetry-title">
+          <span class="live-dot"></span>
+          <span>Telemetría del Servidor (EC2 → OpenObserve)</span>
+        </div>
+        <div class="telemetry-items">
+          <div class="telemetry-metric">
+            <span>CPU</span>
+            <strong id="metric-cpu" data-testid="metric-cpu">--%</strong>
+          </div>
+          <div class="telemetry-metric">
+            <span>RAM</span>
+            <strong id="metric-ram" data-testid="metric-ram">--%</strong>
+          </div>
+          <div class="telemetry-metric">
+            <span>Ancho de Banda</span>
+            <strong id="metric-bw" data-testid="metric-bw">-- KB/s</strong>
+          </div>
+          <div class="telemetry-metric">
+            <span>Temperatura</span>
+            <strong id="metric-temp" data-testid="metric-temp">-- °C</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARRA DE ACCIONES CRUD -->
+      <div class="toolbar">
+        <div class="search-box">
+          <input
+            id="search-users-input"
+            data-testid="search-users-input"
+            type="search"
+            placeholder="Buscar usuario por nombre, correo o rol..."
+          />
+        </div>
+        <button id="btn-new-user" class="btn btn-primary" data-testid="btn-new-user" type="button">
+          + Nuevo Usuario
+        </button>
+      </div>
+
+      <!-- TABLA CRUD DE USUARIOS -->
+      <div class="table-card">
+        <table class="users-table" data-testid="users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Correo Electrónico</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody" data-testid="users-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state hidden" data-testid="empty-state">
+          No se encontraron usuarios que coincidan con la búsqueda.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL CREAR / EDITAR USUARIO -->
+  <div id="user-modal" class="modal-backdrop hidden" data-testid="user-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" data-testid="modal-title">Nuevo Usuario</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="user-form" data-testid="user-form" novalidate>
+        <input type="hidden" id="user-id" />
+        <div class="form-group">
+          <label for="user-name">Nombre completo</label>
+          <input id="user-name" data-testid="user-name-input" type="text" required placeholder="Nombre del usuario" />
+        </div>
+        <div class="form-group">
+          <label for="user-email">Correo electrónico</label>
+          <input id="user-email" data-testid="user-email-input" type="email" required placeholder="usuario@uteq.edu.mx" />
+        </div>
+        <div class="form-group">
+          <label for="user-password" id="user-password-label">Contraseña</label>
+          <input
+            id="user-password"
+            data-testid="user-password-input"
+            type="password"
+            placeholder="Mínimo 6 caracteres"
+          />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="user-role">Rol</label>
+            <select id="user-role" data-testid="user-role-select">
+              <option value="user">Usuario</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="user-status">Estado</label>
+            <select id="user-status" data-testid="user-status-select">
+              <option value="active">Activo</option>
+              <option value="inactive">Inactivo</option>
+            </select>
+          </div>
+        </div>
+        <div id="user-form-error" class="form-error hidden" data-testid="user-form-error" role="alert"></div>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn btn-outline" type="button">Cancelar</button>
+          <button id="modal-save" class="btn btn-primary" data-testid="modal-save-btn" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN DE ELIMINACIÓN -->
+  <div id="delete-modal" class="modal-backdrop hidden" data-testid="delete-modal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Confirmar Eliminación</h3>
+      </div>
+      <p id="delete-message" class="modal-body-text">¿Deseas eliminar este usuario?</p>
+      <div class="modal-actions">
+        <button id="delete-cancel" class="btn btn-outline" data-testid="delete-cancel-btn" type="button">Cancelar</button>
+        <button id="delete-confirm" class="btn btn-danger" data-testid="delete-confirm-btn" type="button">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

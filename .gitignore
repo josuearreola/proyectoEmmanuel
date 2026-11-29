@@ -1,0 +1,11 @@
+node_modules/
+backend/node_modules/
+backend/data/*.sqlite
+.env
+reports/
+playwright-report/
+test-results/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

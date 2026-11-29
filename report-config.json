@@ -1,0 +1,33 @@
+{
+  "portada": {
+    "titulo": "Arquitectura de Entrega Continua (CI/CD), Pruebas Automatizadas y Observabilidad",
+    "subtitulo": "Proyecto Parcial 2 — Jest, Playwright, GitHub Actions, AWS EC2 y OpenObserve",
+    "materia": "GESTIÓN DEL PROCESO DE DESARROLLO DE SOFTWARE",
+    "grupo": "IDGS-16",
+    "alumno": "Josué Arreola Salinas",
+    "grado": "10° grado",
+    "matricula": "2023371053",
+    "docente": "M.C.C. Emmanuel Martínez Hernández",
+    "fecha": "30 de Noviembre del 2026"
+  },
+  "enlaces": {
+    "repositorio_github": "https://github.com/TU_USUARIO/proyecto-parcial2-cicd-observabilidad",
+    "servidor_ec2": "http://3.15.200.39",
+    "api_health": "http://3.15.200.39/api/health",
+    "openobserve_url": "http://3.15.200.39:5080"
+  },
+  "credenciales": {
+    "sistema_web": {
+      "url": "http://3.15.200.39",
+      "email": "admin@uteq.edu.mx",
+      "password": "Admin123!",
+      "rol": "admin"
+    },
+    "openobserve": {
+      "url": "http://3.15.200.39:5080",
+      "organizacion": "default",
+      "email": "admin@uteq.edu.mx",
+      "password": "OpenObserve2026!"
+    }
+  }
+}
