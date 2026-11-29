@@ -11,7 +11,7 @@
     "fecha": "30 de Noviembre del 2026"
   },
   "enlaces": {
-    "repositorio_github": "https://github.com/TU_USUARIO/proyecto-parcial2-cicd-observabilidad",
+    "repositorio_github": "https://github.com/josuearreola/proyectoEmmanuel",
     "servidor_ec2": "http://3.15.200.39",
     "api_health": "http://3.15.200.39/api/health",
     "openobserve_url": "http://3.15.200.39:5080"
