@@ -839,7 +839,7 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
       despliegue se bloquea y el incidente queda registrado automáticamente para su trazabilidad.
     </p>
 
-    <h1 id="sec-2" class="sec-heading toc-target">2. Objetivo General, Requerimientos Funcionales y Criterios de Aceptación</h1>
+    <h1 id="sec-2" class="sec-heading toc-target page-break">2. Objetivo General, Requerimientos Funcionales y Criterios de Aceptación</h1>
     <p>
       <strong>Objetivo General:</strong> Implementar un flujo automatizado de integración y despliegue continuo (CI/CD)
       mediante GitHub Actions hacia una instancia de AWS EC2, condicionado a la aprobación integral de una suite de
@@ -1152,7 +1152,7 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
         : `<p>Todas las evidencias automatizadas de interfaz, ejecución de pruebas Backend con Jest y pruebas E2E con Playwright se encuentran integradas en las secciones anteriores. Asimismo, el generador soporta la incorporación automática de capturas adicionales de GitHub Actions y tableros de OpenObserve colocándolas en la carpeta <code>reports/evidencias/</code> y ejecutando nuevamente <code>npm run report:generate</code>, actualizando de manera dinámica tanto el cuerpo del reporte como el Índice de Figuras e Imágenes.</p>`
     }
 
-    <h1 id="sec-10" class="sec-heading toc-target">10. Conclusiones</h1>
+    <h1 id="sec-10" class="sec-heading toc-target page-break">10. Conclusiones</h1>
     <p>
       La implementación de esta arquitectura demostró de forma práctica cómo la integración de pruebas automatizadas
       multicapa (Jest en Backend y Playwright en Frontend), orquestación CI/CD con GitHub Actions y observabilidad
@@ -1184,8 +1184,8 @@ async function extractExactPageNumbersFromPdf(page) {
       anchor.href = `https://toc.marker/${encodeURIComponent(id)}`;
       anchor.textContent = '.';
       anchor.style.cssText =
-        'position:absolute;left:0;top:0;width:2px;height:2px;font-size:2px;line-height:2px;opacity:0.01;color:transparent;text-decoration:none;';
-      el.prepend(anchor);
+        'display:inline-block;width:1px;height:1px;font-size:1px;line-height:1px;opacity:0.01;color:transparent;text-decoration:none;overflow:hidden;';
+      el.appendChild(anchor);
     });
   });
 
