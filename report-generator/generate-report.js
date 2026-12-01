@@ -790,15 +790,15 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     <h1 class="index-title">Índice de Temas</h1>
     <ul class="toc-list">
       ${sections
-        .map(
-          (s) => `
+      .map(
+        (s) => `
         <li class="toc-item ${s.indent ? 'indent' : ''}">
           <span class="toc-label">${escapeHtml(s.num)} ${escapeHtml(s.title)}</span>
           <span class="toc-dots"></span>
           <span class="toc-page-num">${pNum(s.id, '4')}</span>
         </li>`
-        )
-        .join('')}
+      )
+      .join('')}
     </ul>
   </section>
 
@@ -807,15 +807,15 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     <h1 class="index-title">Índice de Figuras e Imágenes</h1>
     <ul class="toc-list">
       ${figures
-        .map(
-          (f) => `
+      .map(
+        (f) => `
         <li class="toc-item">
           <span class="toc-label">Figura ${f.num}. ${escapeHtml(f.title)}</span>
           <span class="toc-dots"></span>
           <span class="toc-page-num">${pNum(f.id, '4')}</span>
         </li>`
-        )
-        .join('')}
+      )
+      .join('')}
     </ul>
   </section>
 
@@ -999,16 +999,16 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
       </thead>
       <tbody>
         ${allJestTests
-          .map(
-            (t) => `
+      .map(
+        (t) => `
           <tr>
             <td><strong>${escapeHtml(t.title)}</strong></td>
             <td>${escapeHtml(t.description)}</td>
             <td><span class="${t.status === 'passed' ? 'badge-pass' : 'badge-fail'}">${t.status === 'passed' ? 'PASS' : 'FAIL'}</span></td>
             <td>${t.durationMs} ms</td>
           </tr>`
-          )
-          .join('')}
+      )
+      .join('')}
       </tbody>
     </table>
 
@@ -1028,16 +1028,16 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
       </thead>
       <tbody>
         ${pwResults.tests
-          .map(
-            (t) => `
+      .map(
+        (t) => `
           <tr>
             <td><strong>${escapeHtml(t.title)}</strong></td>
             <td>${escapeHtml(t.description)}</td>
             <td><span class="${t.status === 'passed' ? 'badge-pass' : 'badge-fail'}">${t.status === 'passed' ? 'PASS' : 'FAIL'}</span></td>
             <td>${t.durationMs} ms</td>
           </tr>`
-          )
-          .join('')}
+      )
+      .join('')}
       </tbody>
     </table>
 
@@ -1060,9 +1060,9 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
       </thead>
       <tbody>
         ${allEndpointMetrics
-          .slice(0, 36)
-          .map(
-            (m) => `
+      .slice(0, 36)
+      .map(
+        (m) => `
           <tr>
             <td>${escapeHtml(m.source)} (${escapeHtml(m.testName)})</td>
             <td><code>${escapeHtml(m.api)}</code></td>
@@ -1070,8 +1070,8 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
             <td>${escapeHtml(m.tr_ms)} ms</td>
             <td><code>${escapeHtml(m.timestamp_cdmx)}</code></td>
           </tr>`
-          )
-          .join('')}
+      )
+      .join('')}
       </tbody>
     </table>
 
@@ -1152,11 +1152,10 @@ function buildHtml({ cfg, logoDataUri, jestResults, pwResults, figures, pageMap 
     </table>
 
     <h1 id="sec-9" class="sec-heading toc-target">9. Evidencias Adicionales y Verificación Operativa</h1>
-    ${
-      figBySec('sec-9').length > 0
-        ? `<p>A continuación se presentan las evidencias visuales complementarias capturadas durante la ejecución del pipeline en GitHub Actions y el monitoreo en vivo dentro de OpenObserve sobre la instancia AWS EC2:</p>
+    ${figBySec('sec-9').length > 0
+      ? `<p>A continuación se presentan las evidencias visuales complementarias capturadas durante la ejecución del pipeline en GitHub Actions y el monitoreo en vivo dentro de OpenObserve sobre la instancia AWS EC2:</p>
            ${figBySec('sec-9').map(renderFigureHtml).join('')}`
-        : `<p>Todas las evidencias automatizadas de interfaz, ejecución de pruebas Backend con Jest y pruebas E2E con Playwright se encuentran integradas en las secciones anteriores. Asimismo, el generador soporta la incorporación automática de capturas adicionales de GitHub Actions y tableros de OpenObserve colocándolas en la carpeta <code>reports/evidencias/</code> y ejecutando nuevamente <code>npm run report:generate</code>, actualizando de manera dinámica tanto el cuerpo del reporte como el Índice de Figuras e Imágenes.</p>`
+      : `<p>Todas las evidencias automatizadas de interfaz, ejecución de pruebas Backend con Jest y pruebas E2E con Playwright se encuentran integradas en las secciones anteriores. Asimismo, el generador soporta la incorporación automática de capturas adicionales de GitHub Actions y tableros de OpenObserve colocándolas en la carpeta <code>reports/evidencias/</code> y ejecutando nuevamente <code>npm run report:generate</code>, actualizando de manera dinámica tanto el cuerpo del reporte como el Índice de Figuras e Imágenes.</p>`
     }
 
     <h1 id="sec-10" class="sec-heading toc-target page-break">10. Conclusiones</h1>
